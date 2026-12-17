@@ -2,10 +2,10 @@
 title: FreeBSD
 date: 2026-06-04
 cover:
-    image: "unix-50-grey"
-    caption: "WelCOM to UNIX 50!" # 图片下方的说明
-    hiddenInSingle: false            # 是否只在列表页显示，而在文章页内隐
-    hidden: true          # 只在文章内显示
+    image: "unix-50-grey.png"
+    caption: "WelCOM to UNIX 50!"
+    hiddenInSingle: true     # 在文章详情页隐藏封面图
+    hidden: false            # 允许封面图在列表页显示
 categories:
   - FreeBSD
 tags:
