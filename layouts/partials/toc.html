@@ -93,100 +93,67 @@
     </div>
 </aside>
 <script>
-    let activeElement;
-    let elements;
-    
-    document.addEventListener('DOMContentLoaded', function (event) {
-        checkTocPosition();
-    
-        elements = document.querySelectorAll('h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]');
-        if (elements.length > 0) {
-            // Make the first header active
-            activeElement = elements[0];
-            const id = encodeURI(activeElement.getAttribute('id')).toLowerCase();
-            document.querySelector(`.inner ul li a[href="#${id}"]`).classList.add('active');
-        }
-    
-        // Add event listener for the "back to top" link
-        const topLink = document.getElementById('top-link');
-        if (topLink) {
-            topLink.addEventListener('click', (event) => {
-                // Prevent the default action
-                event.preventDefault();
-    
-                // Smooth scroll to the top
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-        }
-    }, false);
-    
-    window.addEventListener('resize', function(event) {
-        checkTocPosition();
-    }, false);
-    
-    window.addEventListener('scroll', () => {
-        // Get the current scroll position
-        const scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-    
-        // Check if the scroll position is at the top of the page
-        if (scrollPosition === 0) {
-            return;
-        }
-    
-        // Ensure elements is a valid NodeList
-        if (elements && elements.length > 0) {
-            // Check if there is an object in the top half of the screen or keep the last item active
-            activeElement = Array.from(elements).find((element) => {
-                if ((getOffsetTop(element) - scrollPosition) > 0 && 
-                    (getOffsetTop(element) - scrollPosition) < window.innerHeight / 2) {
-                    return element;
-                }
-            }) || activeElement;
-    
-            elements.forEach(element => {
-                const id = encodeURI(element.getAttribute('id')).toLowerCase();
-                const tocLink = document.querySelector(`.inner ul li a[href="#${id}"]`);
-                if (element === activeElement){
-                    tocLink.classList.add('active');
-    
-                    // Ensure the active element is in view within the .inner container
-                    const tocContainer = document.querySelector('.toc .inner');
-                    const linkOffsetTop = tocLink.offsetTop;
-                    const containerHeight = tocContainer.clientHeight;
-                    const linkHeight = tocLink.clientHeight;
-    
-                    // Calculate the scroll position to center the active link
-                    const scrollPosition = linkOffsetTop - (containerHeight / 2) + (linkHeight / 2);
-                    tocContainer.scrollTo({ top: scrollPosition, behavior: 'smooth' });
-                } else {
-                    tocLink.classList.remove('active');
-                }
-            });
-        }
-    }, false);
-    
-    const main = parseInt(getComputedStyle(document.body).getPropertyValue('--article-width'), 10);
-    const toc = parseInt(getComputedStyle(document.body).getPropertyValue('--toc-width'), 10);
-    const gap = parseInt(getComputedStyle(document.body).getPropertyValue('--gap'), 10);
-    
-    function checkTocPosition() {
-        const width = document.body.scrollWidth;
-    
-        if (width - main - (toc * 2) - (gap * 4) > 0) {
-            document.getElementById("toc-container").classList.add("wide");
-        } else {
-            document.getElementById("toc-container").classList.remove("wide");
-        }
-    }
-    
-    function getOffsetTop(element) {
-        if (!element.getClientRects().length) {
-            return 0;
-        }
-        let rect = element.getBoundingClientRect();
-        let win = element.ownerDocument.defaultView;
-        return rect.top + win.pageYOffset;   
-    }
-    
+(() => {
+    'use strict';
+    const container = document.getElementById('toc-container');
+    if (!container) return;
+    const tocInner = container.querySelector('.toc .inner');
+    if (!tocInner) return;
+
+    const links = Array.from(tocInner.querySelectorAll('a[href^="#"]'));
+    const headings = Array.from(document.querySelectorAll('.post-content h1[id], .post-content h2[id], .post-content h3[id], .post-content h4[id], .post-content h5[id], .post-content h6[id]'));
+    if (!links.length || !headings.length) return;
+
+    const linkById = new Map();
+    links.forEach((link) => {
+        try { linkById.set(decodeURIComponent(link.getAttribute('href').slice(1)), link); }
+        catch (_) { linkById.set(link.getAttribute('href').slice(1), link); }
+    });
+
+    const setActive = (heading) => {
+        if (!heading) return;
+        links.forEach((link) => link.classList.remove('active'));
+        const activeLink = linkById.get(heading.id);
+        if (!activeLink) return;
+        activeLink.classList.add('active');
+        const linkTop = activeLink.offsetTop;
+        const targetTop = linkTop - (tocInner.clientHeight / 2) + (activeLink.clientHeight / 2);
+        tocInner.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
+    };
+
+    const updatePosition = () => {
+        const styles = getComputedStyle(document.body);
+        const articleWidth = Number.parseFloat(styles.getPropertyValue('--article-width')) || 650;
+        const tocWidth = Number.parseFloat(styles.getPropertyValue('--toc-width')) || 300;
+        const gap = Number.parseFloat(styles.getPropertyValue('--gap')) || 24;
+        const available = document.documentElement.clientWidth;
+        container.classList.toggle('wide', available - articleWidth - (tocWidth * 2) - (gap * 4) > 0);
+    };
+
+    let ticking = false;
+    const updateActiveHeading = () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+            ticking = false;
+            const threshold = Math.max(100, window.innerHeight * 0.28);
+            let current = headings[0];
+            for (const heading of headings) {
+                if (heading.getBoundingClientRect().top <= threshold) current = heading;
+                else break;
+            }
+            setActive(current);
+        });
+    };
+
+    updatePosition();
+    setActive(headings[0]);
+    window.addEventListener('resize', updatePosition, { passive: true });
+    window.addEventListener('scroll', updateActiveHeading, { passive: true });
+    updateActiveHeading();
+})();
 </script>
 {{- end }}

@@ -44,3 +44,14 @@ Hi 💌
     2026-06-08 11:17:13 收到来自 <strong>梁泡泡🎃</strong> ¥8.80 感谢支持！
   </div>
 </div>
+
+
+## Cloudflare Pages 部署建议
+
+- Framework preset：Hugo
+- Build command：`hugo --gc --minify`
+- Build output directory：`public`
+- 建议在 Cloudflare Pages 环境变量中固定 `HUGO_VERSION`，并使用 Hugo Extended 版本。
+- 本仓库通过 Git submodule 引入 PaperMod；确保构建环境检出子模块（若 Pages 构建未包含子模块，请改为将主题作为普通目录纳入仓库）。
+
+本次维护保留原有文章、图片、菜单、搜索、归档、PaperMod 主题和自定义目录布局。

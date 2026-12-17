@@ -1,4 +1,13 @@
-/* 修改页面背景色 */
+/* Keep page colors controlled by PaperMod theme variables.
+   The previous !important background-color forced light gray in dark mode. */
+html {
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
 body {
-    background-color: #f3f3f3 !important;
+    background-color: var(--theme);
 }
