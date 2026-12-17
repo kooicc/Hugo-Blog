@@ -23,3 +23,79 @@
     -moz-user-select: none;
     -ms-user-select: none;
 }
+
+
+/* Horizontal article cards: cover on the left, text on the right. */
+@media (min-width: 681px) {
+    .post-entry:has(> .entry-cover),
+    .first-entry:has(> .entry-cover) {
+        display: grid;
+        grid-template-columns: minmax(180px, 32%) minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+        column-gap: 24px;
+        align-items: center;
+        min-height: 0;
+    }
+
+    .post-entry:has(> .entry-cover) > .entry-cover,
+    .first-entry:has(> .entry-cover) > .entry-cover {
+        grid-column: 1;
+        grid-row: 1 / 4;
+        align-self: stretch;
+        justify-content: center;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .post-entry:has(> .entry-cover) > .entry-cover img,
+    .first-entry:has(> .entry-cover) > .entry-cover img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        height: auto;
+        max-height: 190px;
+        object-fit: cover;
+    }
+
+    .post-entry:has(> .entry-cover) > .entry-header,
+    .post-entry:has(> .entry-cover) > .entry-content,
+    .post-entry:has(> .entry-cover) > .entry-footer,
+    .first-entry:has(> .entry-cover) > .entry-header,
+    .first-entry:has(> .entry-cover) > .entry-content,
+    .first-entry:has(> .entry-cover) > .entry-footer {
+        grid-column: 2;
+        min-width: 0;
+    }
+
+    .post-entry:has(> .entry-cover) > .entry-header,
+    .first-entry:has(> .entry-cover) > .entry-header {
+        grid-row: 1;
+    }
+
+    .post-entry:has(> .entry-cover) > .entry-content,
+    .first-entry:has(> .entry-cover) > .entry-content {
+        grid-row: 2;
+    }
+
+    .post-entry:has(> .entry-cover) > .entry-footer,
+    .first-entry:has(> .entry-cover) > .entry-footer {
+        grid-row: 3;
+        align-self: end;
+    }
+}
+
+/* On narrow screens, keep the original stacked layout for readability. */
+@media (max-width: 680px) {
+    .post-entry:has(> .entry-cover) > .entry-cover,
+    .first-entry:has(> .entry-cover) > .entry-cover {
+        margin-bottom: var(--gap);
+    }
+
+    .post-entry:has(> .entry-cover) > .entry-cover img,
+    .first-entry:has(> .entry-cover) > .entry-cover img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+}
