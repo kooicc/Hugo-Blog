@@ -86,7 +86,7 @@
     }
 
     // Code-copy buttons, matching PaperMod behavior with safer DOM checks and clipboard fallback.
-    {{- if and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") (.Param "ShowCodeCopyButtons") }}
+    {{ if and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") (.Param "ShowCodeCopyButtons") }}
     document.querySelectorAll('pre > code').forEach((codeBlock) => {
         const pre = codeBlock.parentElement;
         if (!pre || pre.querySelector('.copy-code')) return;
@@ -118,6 +118,6 @@
         const highlight = pre.closest('.highlight');
         (highlight || pre).appendChild(button);
     });
-    {{- end }}
+    {{ end }}
 })();
 </script>
