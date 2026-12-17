@@ -6,22 +6,27 @@ Hi 💌
 
 <img src="https://blog.244056614.xyz/images/donations/wechat.png" width="480" alt="微信赞赏码">
 
-<br>✅ 向对方展示我的名字--赞赏记录
+✅ 向对方展示我的名字 · 赞赏记录
 
-<div class="donation-record">
-  <img src="https://blog.24405605614.xyz/images/donations/Iris.jpg" alt="Iris">
-  <div class="donation-info">
-    <strong>Iris</strong>
-    <span>2026-06-08 11:16:26</span>
-  </div>
-  <strong class="donation-amount">¥6.60</strong>
-</div>
-
-<div class="donation-record">
-  <img src="https://blog.24405605614.xyz/images/donations/liangpaopao.jpg" alt="梁泡泡">
-  <div class="donation-info">
-    <strong>梁泡泡🎃</strong>
-    <span>2026-06-08 11:17:13</span>
-  </div>
-  <strong class="donation-amount">¥8.80</strong>
-</div>
+<table>
+  <tr>
+    <td width="64">
+      <img src="https://blog.244056614.xyz/images/donations/Iris.jpg" width="48" height="48" alt="Iris">
+    </td>
+    <td>
+      <strong>Iris</strong><br>
+      <sub>2026-06-08 11:16:26</sub>
+    </td>
+    <td align="right"><strong>¥6.60</strong></td>
+  </tr>
+  <tr>
+    <td>
+      <img src="https://blog.244056614.xyz/images/donations/liangpaopao.jpg" width="48" height="48" alt="梁泡泡">
+    </td>
+    <td>
+      <strong>梁泡泡🎃</strong><br>
+      <sub>2026-06-08 11:17:13</sub>
+    </td>
+    <td align="right"><strong>¥8.80</strong></td>
+  </tr>
+</table>
