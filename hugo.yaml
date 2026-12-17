@@ -67,7 +67,7 @@ params:
   # 社交图标（替换为你的实际链接，不需要的可删除）
   socialIcons:
     - name: github
-      url: "https://github.com/kooicc"
+      url: "https://github.com/kooicc/Hugo-Blog"
     - name: TikTok
       url: "https://www.douyin.com/"
     - name: WeChat

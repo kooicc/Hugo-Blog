@@ -22,7 +22,7 @@ Hi 💌
 <img src="https://lol.qq.com/favicon.ico" style="width:21px;height:21px;display:inline-block;vertical-align:middle;position:relative;top:-2px;margin-right:4px;">：NAS网络存储、业余无线电、LOL海克斯大乱斗;
 
 <img src="https://ssl.gstatic.com/ui/v1/icons/mail/images/favicon_gmail_2026_v2.ico
-" style="width:20px;height:20px;display:inline-block;vertical-align:middle;position:relative;top:-2px;margin-right:4px;">：<8bps@proton.me>
+" style="width:20px;height:20px;display:inline-block;vertical-align:middle;position:relative;top:-2px;margin-right:4px;">：<koicc@qq.com>
 
 
 ## 如果内容对你有所帮助，希望能得到您的赞赏☕️
@@ -44,14 +44,3 @@ Hi 💌
     2026-06-08 11:17:13 收到来自 <strong>梁泡泡🎃</strong> ¥8.80 感谢支持！
   </div>
 </div>
-
-
-## Cloudflare Pages 部署建议
-
-- Framework preset：Hugo
-- Build command：`hugo --gc --minify`
-- Build output directory：`public`
-- 建议在 Cloudflare Pages 环境变量中固定 `HUGO_VERSION`，并使用 Hugo Extended 版本。
-- 本仓库通过 Git submodule 引入 PaperMod；确保构建环境检出子模块（若 Pages 构建未包含子模块，请改为将主题作为普通目录纳入仓库）。
-
-本次维护保留原有文章、图片、菜单、搜索、归档、PaperMod 主题和自定义目录布局。
