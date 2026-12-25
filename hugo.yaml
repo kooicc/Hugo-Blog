@@ -4,7 +4,7 @@ theme: PaperMod
 defaultContentLanguage: "zh"
 languageCode: "zh-CN"
 hasCJKLanguage: true               # 适配中文排版（字间距、换行等）
-enableGitInfo: true             # 开启后才能准确读取git提交的lastmod（官方要求）
+enableGitInfo: false             # 关闭Git信息读取，避免浅克隆导致更新时间异常
 enableRobotsTXT: true               # 生成 robots.txt，允许搜索引擎按规则抓取
 timeZone: "Asia/Shanghai"
 buildDrafts: false                 # 生产环境关闭草稿
@@ -130,10 +130,7 @@ markup:
 
 frontmatter:
   lastmod:
-    - ":fileModTime"
-    - ":git"
     - "lastmod"
-    - "date"
 
 
 # 文章永久链接（SEO友好，带年月日）

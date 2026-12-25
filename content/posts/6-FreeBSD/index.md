@@ -10,11 +10,8 @@ categories:
   - FreeBSD
 tags:
   - FreeBSD
+description: [FreeBSD](https://www.freebsd.org/zh-tw/)是一款多功能且开源的类 UNIX® 操作系统。
 ---
-
-[FreeBSD](https://www.freebsd.org/zh-tw/)是一款多功能且开源的类 UNIX® 操作系统。
-
-<!--more-->
 
 ## 更新系统软件
 
