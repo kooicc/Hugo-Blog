@@ -6,6 +6,10 @@
 </span>
 {{- end }}
 
-{{- if isset .Params "lastmod" -}}
-&nbsp;· <span class='meta-item'>更新于 {{ .Params.lastmod | time.Format site.Params.DateFormat }}</span>
+{{- $lastmod := .Params.lastmod -}}
+{{- if and $lastmod (ne (printf "%v" $lastmod) "") -}}
+  {{- $lastmodTime := time.AsTime $lastmod -}}
+  {{- if and (not $lastmodTime.IsZero) (ne ($lastmodTime.Format "2006-01-02") (.Date.Format "2006-01-02")) -}}
+    &nbsp;· <span class='meta-item'>更新于 {{ $lastmodTime | time.Format (default "January 2, 2006" site.Params.DateFormat) }}</span>
+  {{- end -}}
 {{- end }}
